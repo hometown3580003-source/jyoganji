@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成願寺 納骨・永代供養 相談記録</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --parchment: #f5f0e8;
+    --warm-mid: #e8dfc8;
+    --accent: #8b5a2b;
+    --accent-light: #c4935a;
+    --accent-pale: #f0e4d0;
+    --red: #9b2335;
+    --muted: #7a6a55;
+    --border: #c8b89a;
+    --gold: #b8963e;
+    --section-bg: #faf7f2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--parchment);
+    color: var(--ink);
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    line-height: 1.9;
+    background-image:
+      radial-gradient(ellipse at 10% 20%, rgba(184,150,62,0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(139,90,43,0.06) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: relative;
+    text-align: center;
+    padding: 60px 24px 50px;
+    background: linear-gradient(170deg, #2a1a0a 0%, #1a1208 60%, #0f0b05 100%);
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 39px, rgba(184,150,62,0.08) 39px, rgba(184,150,62,0.08) 40px
+    ), repeating-linear-gradient(
+      90deg, transparent, transparent 39px, rgba(184,150,62,0.06) 39px, rgba(184,150,62,0.06) 40px
+    );
+  }
+
+  .header-inner { position: relative; z-index: 1; }
+
+  .header-kamon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    opacity: 0.85;
+    animation: fadeInDown 1s ease both;
+  }
+
+  .header-kamon svg circle { stroke: var(--gold); }
+  .header-kamon svg path { stroke: var(--gold); }
+
+  .header-eyebrow {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    animation: fadeInDown 1s 0.1s ease both;
+    opacity: 0;
+  }
+
+  header h1 {
+    font-size: clamp(20px, 5vw, 32px);
+    font-weight: 400;
+    color: #f5ede0;
+    letter-spacing: 0.15em;
+    line-height: 1.5;
+    animation: fadeInDown 1s 0.2s ease both;
+    opacity: 0;
+  }
+
+  header h1 span {
+    display: block;
+    font-size: clamp(13px, 3vw, 17px);
+    font-weight: 300;
+    color: #c8b48a;
+    letter-spacing: 0.25em;
+    margin-top: 8px;
+  }
+
+  .header-divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 24px auto 20px;
+    animation: fadeIn 1s 0.3s ease both;
+    opacity: 0;
+  }
+
+  .header-meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    animation: fadeInUp 1s 0.4s ease both;
+    opacity: 0;
+  }
+
+  .header-meta-item {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    color: #a89070;
+    letter-spacing: 0.1em;
+  }
+
+  .header-meta-item strong {
+    display: block;
+    color: #d4b880;
+    font-size: 13px;
+    font-weight: 400;
+    margin-bottom: 2px;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    background: var(--ink);
+    padding: 0 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(184,150,62,0.3);
+  }
+
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  nav a {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    color: #a89070;
+    text-decoration: none;
+    padding: 14px 16px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+
+  nav a:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+  }
+
+  /* ===== OVERVIEW BOX ===== */
+  .overview-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 2px;
+    padding: 32px 32px;
+    margin-bottom: 40px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    animation: fadeInUp 0.8s 0.5s ease both;
+    opacity: 0;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 32px;
+  }
+
+  @media (max-width: 600px) {
+    .overview-grid { grid-template-columns: 1fr; }
+  }
+
+  .overview-item label {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .overview-item p {
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  /* ===== SECTION ===== */
+  .section {
+    margin-bottom: 36px;
+    animation: fadeInUp 0.7s ease both;
+    opacity: 0;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 300;
+  }
+
+  .section h2 {
+    font-size: clamp(16px, 3.5vw, 20px);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 24px 28px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  }
+
+  /* ===== PRICE CARDS ===== */
+  .price-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 540px) {
+    .price-grid { grid-template-columns: 1fr; }
+  }
+
+  .price-card {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 20px;
+    background: var(--section-bg);
+    text-align: center;
+  }
+
+  .price-card.highlight {
+    border-color: var(--accent-light);
+    background: var(--accent-pale);
+  }
+
+  .price-card .plan-label {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .price-card .plan-price {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+
+  .price-card .plan-price small {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--muted);
+  }
+
+  .price-card .plan-desc {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.6;
+  }
+
+  /* ===== INFO LIST ===== */
+  .info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .info-list li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  .info-list li::before {
+    content: '─';
+    color: var(--accent-light);
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
+  .info-list li strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ===== COST TABLE ===== */
+  .cost-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13.5px;
+  }
+
+  .cost-table th {
+    background: var(--ink);
+    color: var(--gold);
+    padding: 10px 16px;
+    text-align: left;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+  }
+
+  .cost-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--warm-mid);
+    vertical-align: top;
+    line-height: 1.65;
+  }
+
+  .cost-table tr:last-child td { border-bottom: none; }
+
+  .cost-table tr:nth-child(even) td {
+    background: var(--section-bg);
+  }
+
+  .cost-table .cost-val {
+    font-weight: 400;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* ===== COMPARISON TABLE ===== */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+  }
+
+  .compare-table th {
+    background: var(--ink);
+    color: var(--gold);
+    padding: 12px 16px;
+    letter-spacing: 0.1em;
+    font-weight: 300;
+  }
+
+  .compare-table th:first-child { background: #2a1a0a; }
+
+  .compare-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--warm-mid);
+    vertical-align: top;
+    line-height: 1.7;
+  }
+
+  .compare-table .row-label {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td:not(:first-child) { background: var(--section-bg); }
+
+  /* ===== ROADMAP ===== */
+  .roadmap {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .roadmap-step {
+    display: flex;
+    gap: 20px;
+    position: relative;
+  }
+
+  .roadmap-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 40px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .step-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    border: 2px solid var(--gold);
+  }
+
+  .step-body {
+    flex: 1;
+    padding-bottom: 28px;
+  }
+
+  .step-body h3 {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+    margin-top: 4px;
+  }
+
+  .step-body p {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13.5px;
+    color: #5a4a38;
+    line-height: 1.75;
+  }
+
+  .step-body .step-cost {
+    display: inline-block;
+    margin-top: 8px;
+    background: var(--accent-pale);
+    border: 1px solid var(--accent-light);
+    border-radius: 2px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--accent);
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+
+  /* ===== NOTICE BOX ===== */
+  .notice {
+    background: linear-gradient(135deg, #fdf8f2, #f5ede0);
+    border: 1px solid var(--accent-light);
+    border-left: 4px solid var(--accent);
+    border-radius: 2px;
+    padding: 20px 24px;
+    margin-top: 16px;
+  }
+
+  .notice p {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13.5px;
+    color: #5a4a38;
+    line-height: 1.8;
+  }
+
+  .notice strong { color: var(--accent); font-weight: 600; }
+
+  /* ===== RULE LIST ===== */
+  .rule-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .rule-list li {
+    display: flex;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.75;
+    align-items: flex-start;
+  }
+
+  .rule-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent-pale);
+    border: 1px solid var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ===== MEDIA SECTION ===== */
+  .media-section {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  .media-header {
+    background: var(--ink);
+    color: var(--gold);
+    padding: 14px 24px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .media-header svg { opacity: 0.7; }
+
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    background: #000;
+  }
+
+  .video-wrapper iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  .media-links {
+    display: flex;
+    gap: 12px;
+    padding: 16px 24px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--warm-mid);
+    background: var(--section-bg);
+  }
+
+  .media-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 9px 16px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .media-link:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--ink);
+    color: #7a6a55;
+    text-align: center;
+    padding: 32px 24px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    line-height: 2;
+  }
+
+  footer p { color: #7a6a55; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Scroll reveal */
+  .section { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .section.visible { opacity: 1; transform: none; }
+
+  .overview-box { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .overview-box.visible { opacity: 1; transform: none; }
+
+  /* ===== BADGE ===== */
+  .badge {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border-radius: 1px;
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+
+  .badge.green { background: #3d7a52; }
+
+  /* ===== NEXT STEPS ===== */
+  .next-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 640px) {
+    .next-grid { grid-template-columns: 1fr; }
+    .price-grid { grid-template-columns: 1fr; }
+    .compare-table { font-size: 12px; }
+    .compare-table th, .compare-table td { padding: 10px 10px; }
+    .card { padding: 18px 16px; }
+  }
+
+  .next-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--accent-light);
+    border-radius: 2px;
+    padding: 18px;
+    text-align: center;
+  }
+
+  .next-card .next-icon { font-size: 24px; margin-bottom: 10px; }
+  .next-card h3 {
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .next-card p {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--warm-mid); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-kamon" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="64" height="64">
+        <circle cx="32" cy="32" r="30" stroke="#b8963e" stroke-width="1.5" fill="none" opacity="0.6"/>
+        <circle cx="32" cy="32" r="22" stroke="#b8963e" stroke-width="1" fill="none" opacity="0.5"/>
+        <!-- Simple lotus petal motif -->
+        <ellipse cx="32" cy="18" rx="5" ry="9" fill="none" stroke="#b8963e" stroke-width="1.2" opacity="0.7"/>
+        <ellipse cx="32" cy="18" rx="5" ry="9" fill="none" stroke="#b8963e" stroke-width="1.2" opacity="0.7" transform="rotate(60 32 32)"/>
+        <ellipse cx="32" cy="18" rx="5" ry="9" fill="none" stroke="#b8963e" stroke-width="1.2" opacity="0.7" transform="rotate(120 32 32)"/>
+        <ellipse cx="32" cy="18" rx="5" ry="9" fill="none" stroke="#b8963e" stroke-width="1.2" opacity="0.7" transform="rotate(180 32 32)"/>
+        <ellipse cx="32" cy="18" rx="5" ry="9" fill="none" stroke="#b8963e" stroke-width="1.2" opacity="0.7" transform="rotate(240 32 32)"/>
+        <ellipse cx="32" cy="18" rx="5" ry="9" fill="none" stroke="#b8963e" stroke-width="1.2" opacity="0.7" transform="rotate(300 32 32)"/>
+        <circle cx="32" cy="32" r="4" fill="#b8963e" opacity="0.7"/>
+      </svg>
+    </div>
+    <p class="header-eyebrow">Family Consultation Record</p>
+    <h1>成願寺 納骨・永代供養<span>相談議事録 — 上村家</span></h1>
+    <div class="header-divider"></div>
+    <div class="header-meta">
+      <div class="header-meta-item">
+        <strong>相談日</strong>
+        2018年6月15日
+      </div>
+      <div class="header-meta-item">
+        <strong>場所</strong>
+        成願寺
+      </div>
+      <div class="header-meta-item">
+        <strong>出席者</strong>
+        住職・上村博行・上村里美・金丸透（埼玉）
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#overview">概要</a>
+    <a href="#cost">費用・プラン</a>
+    <a href="#roadmap">改葬の流れ</a>
+    <a href="#rules">権利・管理</a>
+    <a href="#procedure">手続き</a>
+    <a href="#nextsteps">今後の検討</a>
+    <a href="#media">音声・資料</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- OVERVIEW -->
+  <div class="overview-box" id="overview">
+    <div class="overview-grid">
+      <div class="overview-item">
+        <label>目的</label>
+        <p>父母の改葬（墓じまい）と納骨堂への移設、将来の永代供養について具体的に協議</p>
+      </div>
+      <div class="overview-item">
+        <label>直近の節目</label>
+        <p>2018年6月16日 父の17回忌<br>2年後 母の7回忌</p>
+      </div>
+      <div class="overview-item">
+        <label>入檀料</label>
+        <p style="color:var(--accent);font-weight:600;">0円（一切不要）</p>
+      </div>
+      <div class="overview-item">
+        <label>管理体制</label>
+        <p>住職（77歳）・副住職（48歳）・孫（中学生）の三世代体制</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: 費用・プラン -->
+  <div class="section" id="cost">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>納骨堂の費用・プラン比較</h2>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="price-grid">
+        <div class="price-card">
+          <p class="plan-label">家族継承型 — 既存区画</p>
+          <p class="plan-price">40<small>万円</small></p>
+          <p class="plan-desc">メンテナンス済みの既存スペースを利用。年間護持会費 2,000円が別途必要。</p>
+        </div>
+        <div class="price-card highlight">
+          <p class="plan-label">家族継承型 — 新設区画</p>
+          <p class="plan-price">80<small>万円</small></p>
+          <p class="plan-desc">新設区画を利用。年間護持会費 2,000円が別途必要。</p>
+        </div>
+      </div>
+      <div class="price-card" style="text-align:center;background:linear-gradient(135deg,#f7f0e8,#ede0cc);border-color:var(--accent-light);">
+        <p class="plan-label">永代供養（お任せ型）— 50年一括前払い</p>
+        <p class="plan-price" style="font-size:32px;">210〜215<small>万円</small></p>
+        <p class="plan-desc">50年間の管理費・供養料をすべて含む。年間費用なし。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:16px;color:var(--muted);font-weight:300;letter-spacing:0.1em;">▪ プラン比較</h3>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>家族継承型</th>
+            <th>永代供養型</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="row-label">初期費用</td>
+            <td>40万円 or 80万円</td>
+            <td>210〜215万円</td>
+          </tr>
+          <tr>
+            <td class="row-label">年間費用</td>
+            <td>護持会費 2,000円</td>
+            <td>不要（込み）</td>
+          </tr>
+          <tr>
+            <td class="row-label">収蔵人数</td>
+            <td>1区画6名以上（粉骨で拡張可）</td>
+            <td>個別対応</td>
+          </tr>
+          <tr>
+            <td class="row-label">日次供養</td>
+            <td>任意（年10,000円）</td>
+            <td>住職が毎日実施</td>
+          </tr>
+          <tr>
+            <td class="row-label">適した方</td>
+            <td>子世代が管理を続けられる家族</td>
+            <td>次世代へ負担を残したくない方</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notice" style="margin-top:16px;">
+      <p>💡 <strong>粉骨（再火葬）について：</strong>既存の骨壺はサイズが大きく収容に限界がありますが、粉骨・焼却加工により小型の壺や袋に集約することで、1区画に6名以上の遺骨を収蔵することが可能です。</p>
+    </div>
+
+    <div class="notice" style="margin-top:12px;border-left-color:var(--red);">
+      <p>🍚 <strong>日次供養（ご飯のお供え）年間10,000円：</strong>住職が毎朝3:00〜3:30から250名以上の供養を行う大変な作業であることを考慮し、家族側の配慮により<strong style="color:var(--red);">今回は「申し込まない」と決定</strong>しました。</p>
+    </div>
+  </div>
+
+  <!-- SECTION: 改葬の流れ -->
+  <div class="section" id="roadmap">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>改葬（お墓のお引越し）の流れと費用</h2>
+    </div>
+    <div class="card">
+      <div class="roadmap">
+
+        <div class="roadmap-step">
+          <div class="step-icon">1</div>
+          <div class="step-body">
+            <h3>墓じまい（既存墓地の解体・撤去）</h3>
+            <p>観音寺などの既存墓地を解体・処分します。紹介石材店は<strong>「安倍石材店」</strong>（住職より紹介）。現場の状況により費用が変わるため、直接見積もりを依頼することを推奨します。</p>
+            <span class="step-cost">費用目安：約20万円（最小7万円程度の場合あり）</span>
+          </div>
+        </div>
+
+        <div class="roadmap-step">
+          <div class="step-icon">2</div>
+          <div class="step-body">
+            <h3>離檀の手続き</h3>
+            <p>現在の檀那寺（観音寺）に離檀の意思を通知し、位牌等の引き取り交渉を行います。誠実に「成願寺でお骨をまとめる」と説明することを推奨します。先方から離檀料が発生する可能性があります。</p>
+            <span class="step-cost">成願寺側の入檀料：0円（一切不要）</span>
+          </div>
+        </div>
+
+        <div class="roadmap-step">
+          <div class="step-icon">3</div>
+          <div class="step-body">
+            <h3>お骨の整理・粉骨（おまとめ）</h3>
+            <p>複数のお骨を粉骨（再火葬・焼却加工）により小型の骨壺にまとめます。<strong>宅配便（宅急便）での送骨</strong>も実務的に可能であることを確認済みです。</p>
+            <span class="step-cost">3名分の粉骨・集約：約12,000〜15,000円 ＋ 新骨壺代 1,600〜2,000円/個</span>
+          </div>
+        </div>
+
+        <div class="roadmap-step">
+          <div class="step-icon">4</div>
+          <div class="step-body">
+            <h3>成願寺への納骨</h3>
+            <p>選択したプラン（家族継承型 or 永代供養型）で納骨を行います。今後の管理体制についてはご家族で決定します。</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: 権利・管理ルール -->
+  <div class="section" id="rules">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>将来の権利・管理ルール（重要な合意事項）</h2>
+    </div>
+    <div class="card">
+      <ul class="rule-list">
+        <li>
+          <span class="rule-icon">👨‍👩‍👧‍👦</span>
+          <span><strong>承継権の範囲：</strong>娘・兄弟・「金丸」など氏名の異なる親族であっても、一族として同じ納骨スペースを利用する権利が認められています。</span>
+        </li>
+        <li>
+          <span class="rule-icon">🛡️</span>
+          <span><strong>権利の非剥奪：</strong>連絡が途絶えたり護持会費の未納が10年以上に及んだ場合でも、寺院側がお骨を強制的に撤去・処分することはありません。</span>
+        </li>
+        <li>
+          <span class="rule-icon">⏳</span>
+          <span><strong>50年経過後の処遇：</strong>約50年を経過した後は、寺院の判断により<strong>合祀（集合安置エリアへの移動）</strong>が行われる可能性があります。「すぐに混ざる」わけではなく、丁寧に時間をかけて対応されます。</span>
+        </li>
+        <li>
+          <span class="rule-icon">🏛️</span>
+          <span><strong>管理の継続性：</strong>住職（77歳）・副住職（48歳）・孫（中学生）の三世代が在籍しており、長期にわたる管理責任能力が担保されています。</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION: 手続き -->
+  <div class="section" id="procedure">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2>維持管理費と供養オプション</h2>
+    </div>
+    <div class="card">
+      <table class="cost-table">
+        <thead>
+          <tr>
+            <th>種別</th>
+            <th>内容</th>
+            <th>金額</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>護持会費（必須）</strong></td>
+            <td>寺院の火災保険料・法要行事費・維持管理の実費</td>
+            <td class="cost-val">年間 2,000円</td>
+          </tr>
+          <tr>
+            <td>日次供養（任意）</td>
+            <td>毎日のご飯のお供え。今回は申し込まないと決定。</td>
+            <td class="cost-val">年間 10,000円</td>
+          </tr>
+          <tr>
+            <td>永代供養料（一括）</td>
+            <td>50年間の管理費・供養料をすべて含む。永代供養型の場合。</td>
+            <td class="cost-val">210〜215万円</td>
+          </tr>
+          <tr>
+            <td>粉骨・集約</td>
+            <td>3名分のお骨を1骨壺に集約</td>
+            <td class="cost-val">約12,000〜15,000円</td>
+          </tr>
+          <tr>
+            <td>新調骨壺</td>
+            <td>小型骨壺（1個）</td>
+            <td class="cost-val">1,600〜2,000円/個</td>
+          </tr>
+          <tr>
+            <td>墓じまい工事</td>
+            <td>安倍石材店。現場条件により変動。</td>
+            <td class="cost-val">約7万〜20万円</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION: 今後の検討 -->
+  <div class="section" id="nextsteps">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2>ご家族で話し合うべき検討事項</h2>
+    </div>
+    <div class="next-grid">
+      <div class="next-card">
+        <div class="next-icon">👥</div>
+        <h3>継承者の確認</h3>
+        <p>年間2,000円の護持会費を払い続ける人がいるか、永代供養で終わらせるかを話し合う</p>
+      </div>
+      <div class="next-card">
+        <div class="next-icon">🪦</div>
+        <h3>既存のお墓の確認</h3>
+        <p>墓じまいが必要な場合、現在の寺院への挨拶と安倍石材店への見積もり依頼を検討する</p>
+      </div>
+      <div class="next-card">
+        <div class="next-icon">📅</div>
+        <h3>法事のタイミング活用</h3>
+        <p>17回忌などの法事で親族が集まる際に「お墓のお引越し」について意見をすり合わせる</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: 音声・資料 -->
+  <div class="section" id="media">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2>相談時の音声・参考資料</h2>
+    </div>
+    <div class="media-section">
+      <div class="media-header">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8963e" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        相談時の音声記録（YouTube）
+      </div>
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/1n9zQaHfi_s"
+          title="成願寺 相談音声"
+          allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+        </iframe>
+      </div>
+      <div class="media-links">
+        <a href="https://docs.google.com/document/d/1dWOsUdN7jmcVPIGF0xMBfKoDceMw9xY-X5-uK1tLjbE/edit?usp=sharing" target="_blank" class="media-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          議事録（Google Docs）
+        </a>
+        <a href="https://drive.google.com/file/d/1lr-62BhB5SOu_EJBVH5u7lxmmqh8NaOM/view?usp=sharing" target="_blank" class="media-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          わかりやすいスライド（PDF）
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>成願寺 納骨・永代供養 相談記録</p>
+  <p style="margin-top:4px;">2018年6月15日 ・ 上村家 内部共有資料</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.section, .overview-box').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
